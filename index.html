@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE TRIAL ROOM — HOOD JUKKU GIRLS</title>
+<meta name="theme-color" content="#14110F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TRIAL ROOM">
+<style>
+  :root{--kuro:#14110F;--bone:#FBF7EC;--muted:#E2D8C3;--gold:#8A6A1F;--hi:#A57C2E;--ox:#8A2E2E}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--kuro);color:var(--bone);font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
+  body{padding:0 0 30px}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  .kick{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1{font-weight:normal;font-size:30px;line-height:1.1;margin:10px 0 6px}
+  h2{font-weight:normal;font-size:20px;margin:0 0 4px}
+  p{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.55}
+  .hide{display:none!important}
+  /* pick screen */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+  .pick{border:1px solid rgba(138,106,31,.45);background:#1B1712;padding:14px 12px;cursor:pointer;transition:.15s;position:relative}
+  .pick:active{transform:scale(.98)}
+  .pick .mono{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--hi);margin-bottom:10px;background:rgba(138,106,31,.10)}
+  .pick .nm{font-size:15px;letter-spacing:.06em;margin-bottom:2px}
+  .pick .hr{font-family:-apple-system,sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#9C8F76;line-height:1.35}
+  /* room */
+  .bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(138,106,31,.3);padding:12px 0 10px;margin-bottom:14px}
+  .day{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .pip{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3A3227;margin-left:4px}
+  .pip.on{background:var(--hi)}
+  .her{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .her .mono{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--hi);background:rgba(138,106,31,.10);flex:0 0 auto}
+  .her .nm{font-size:20px;letter-spacing:.04em}
+  .her .hr{font-family:-apple-system,sans-serif;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#9C8F76}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .st{border:1px solid rgba(138,106,31,.3);padding:9px 11px;background:#1B1712}
+  .st .l{font-family:-apple-system,sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#9C8F76}
+  .st .v{font-size:19px;color:var(--bone);margin-top:1px}
+  .prog{height:4px;background:#2A241C;margin-top:6px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--hi);width:0;transition:width .4s}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+  .act{border:1px solid var(--gold);background:transparent;color:var(--bone);font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:15px 8px;cursor:pointer;transition:.15s;line-height:1.5}
+  .act:active{background:rgba(138,106,31,.22)}
+  .act:disabled{opacity:.3;border-color:#3A3227}
+  .act small{display:block;font-size:8.5px;letter-spacing:.1em;color:#9C8F76;margin-top:3px;text-transform:none}
+  .log{border-top:1px solid rgba(138,106,31,.3);padding-top:12px;min-height:90px}
+  .ln{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:9px;opacity:0;animation:fin .4s forwards}
+  .ln b{color:var(--hi);font-weight:normal;letter-spacing:.04em}
+  .ln .en{color:#9C8F76;font-size:12.5px}
+  @keyframes fin{to{opacity:1}}
+  .go{display:block;width:100%;background:var(--gold);color:var(--kuro);border:0;font-family:-apple-system,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:16px;margin-top:6px;cursor:pointer;font-weight:600}
+  .ghost{background:transparent;color:var(--hi);border:1px solid var(--gold)}
+  .end{border:1px solid var(--gold);padding:20px;margin:16px 0;background:#1B1712}
+  .end .big{font-size:26px;color:var(--hi);margin:4px 0 10px}
+  .q{border-left:2px solid var(--ox);padding-left:12px;margin:14px 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+  .fine{font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.06em;color:#6E6353;line-height:1.6;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ PICK ============ -->
+  <div id="pick">
+    <div class="kick" style="margin-top:26px">The Trial Room</div>
+    <h1>Build her.<br>Drive her.<br>See if she reaches it.</h1>
+    <p>Seven days. Three moves a day. Pick a Girl and find out whether the loop is worth building the real app for.</p>
+    <div class="grid" id="grid"></div>
+    <p class="fine">Faces come from the locked character cards. This room runs on monograms so nothing gets rendered off-card.</p>
+  </div>
+
+  <!-- ============ ROOM ============ -->
+  <div id="room" class="hide">
+    <div class="bar">
+      <div class="day" id="dayLbl">Day 1 of 7</div>
+      <div id="pips"></div>
+    </div>
+    <div class="her">
+      <div class="mono" id="rMono"></div>
+      <div>
+        <div class="nm" id="rName"></div>
+        <div class="hr" id="rHer"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="l">Listeners</div><div class="v" id="sLis">0</div></div>
+      <div class="st"><div class="l">Words learned</div><div class="v" id="sWrd">0</div></div>
+      <div class="st" style="grid-column:1/-1">
+        <div class="l">The single</div><div class="v" id="sSin">0%</div>
+        <div class="prog"><i id="pSin"></i></div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="act" data-a="record">Record<small>the single moves</small></button>
+      <button class="act" data-a="learn">Learn a word<small>the language grows</small></button>
+      <button class="act" data-a="train">Train<small>voice and body</small></button>
+      <button class="act" data-a="cook">Cook<small>money in the tin</small></button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+
+  <!-- ============ END ============ -->
+  <div id="end" class="hide"></div>
+
+</div>
+
+<script>
+const GIRLS=[
+ {n:'LUZ',m:'L',h:'Asian & Latina'},
+ {n:'MIKA',m:'M',h:'Korean & Creole'},
+ {n:'KIRA',m:'K',h:'Albanian & Japanese'},
+ {n:'ZARA',m:'Z',h:'Indian & Asian'},
+ {n:'HANNAH',m:'H',h:'African & Asian'}
+];
+// 13+ words only, from the locked pack. Word first, English in brackets.
+const WORDS=[
+ ['EKA','one'],['YAKEEN','believe'],['KORASO','heart'],['SALA','hello, peace'],
+ ['JUASA','morning sun, rise and shine'],['GRINDA','the hustle, the work'],
+ ['DINARI','money'],['LUMA','home'],['MAHABA','love'],['SUNDURI','beautiful'],
+ ['GANA','to win, to earn'],['SAWI','yes, it is so'],['AMI','friend'],
+ ['JUKAI','sacred space'],['DOWE','family, ride or die'],['FUEGA','turn it up']
+];
+const S={};
+function reset(g){
+  S.g=g; S.day=1; S.moves=3; S.lis=0; S.wrd=0; S.sin=0; S.money=0; S.wi=0; S.logs=[];
+}
+function render(){
+  document.getElementById('rMono').textContent=S.g.m;
+  document.getElementById('rName').textContent=S.g.n;
+  document.getElementById('rHer').textContent=S.g.h;
+  document.getElementById('sLis').textContent=S.lis.toLocaleString();
+  document.getElementById('sWrd').textContent=S.wrd;
+  const p=Math.min(100,S.sin);
+  document.getElementById('sSin').textContent=p+'%';
+  document.getElementById('pSin').style.width=p+'%';
+  document.getElementById('dayLbl').textContent='Day '+S.day+' of 7';
+  let pips='';
+  for(let i=0;i<3;i++) pips+='<span class="pip'+(i<S.moves?' on':'')+'"></span>';
+  document.getElementById('pips').innerHTML=pips;
+  document.querySelectorAll('.act').forEach(b=>b.disabled=S.moves<=0);
+}
+function say(w,en,line){
+  S.logs.push({w,en,line});
+  const d=document.createElement('div');
+  d.className='ln';
+  d.innerHTML='<b>'+w+'</b> <span class="en">('+en+')</span><br>'+line;
+  const log=document.getElementById('log');
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+}
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a));
+function act(a){
+  if(S.moves<=0) return;
+  S.moves--;
+  if(a==='record'){
+    S.sin+=rnd(22,34); S.lis+=rnd(40,130);
+    say('GRINDA','the hustle, the work','She cut it again and again until the take stopped fighting her.');
+  } else if(a==='learn'){
+    S.wrd++; const w=WORDS[S.wi%WORDS.length]; S.wi++;
+    say(w[0],w[1],'She said it back to you once, then used it without being asked.');
+  } else if(a==='train'){
+    S.lis+=rnd(25,85);
+    say('KORASO','heart','Breath first, then the note. The room sounded better than she did.');
+  } else if(a==='cook'){
+    S.money+=rnd(40,90);
+    say('LUMA','home','She fed everybody and nobody left. That is how a following actually starts.');
+  }
+  if(S.moves===0){
+    if(S.day>=7){ return finish(); }
+    S.day++; S.moves=3;
+    say('JUASA','morning sun, rise and shine','Day '+S.day+'. She was already awake.');
+  }
+  render();
+}
+function finish(){
+  const win = S.sin>=100 && S.wrd>=7 && S.lis>=500;
+  const rel = S.sin>=100;
+  document.getElementById('room').classList.add('hide');
+  const e=document.getElementById('end');
+  e.classList.remove('hide');
+  e.innerHTML=`
+    <div class="kick" style="margin-top:26px">Seven days done</div>
+    <div class="end">
+      <div class="kick">${S.g.n}</div>
+      <div class="big">${win?'She reached it.':rel?'The single is out.':'Not yet.'}</div>
+      <p>Listeners <b style="color:var(--hi)">${S.lis.toLocaleString()}</b> &middot; Words <b style="color:var(--hi)">${S.wrd}</b> &middot; Single <b style="color:var(--hi)">${Math.min(100,S.sin)}%</b> &middot; Money <b style="color:var(--hi)">$${S.money}</b></p>
+      <p>${win?'Everything moved and nothing felt like a chore. That is the signal we were looking for.':rel?'The music carried it and the language lagged behind.':'The days ran out before the goal did. That tells us the pacing is wrong, not the idea.'}</p>
+    </div>
+    <div class="kick">What this room is testing</div>
+    <div class="q">Did you care what she did next, or were you just pressing buttons?</div>
+    <div class="q">Did the words stick, or did you scroll past them?</div>
+    <div class="q">Did the goal pull you, or did the seven days feel like homework?</div>
+    <p class="fine">Three answers decide whether we build the real app. Everything here is 13+ only, and no 21+ word appears anywhere in the room.</p>
+    <button class="go" onclick="location.reload()">Run it again</button>
+    <button class="go ghost" onclick="location.reload()">Pick a different Girl</button>
+  `;
+  window.scrollTo(0,0);
+}
+// build picker
+const grid=document.getElementById('grid');
+GIRLS.forEach(g=>{
+  const d=document.createElement('div');
+  d.className='pick';
+  d.innerHTML='<div class="mono">'+g.m+'</div><div class="nm">'+g.n+'</div><div class="hr">'+g.h+'</div>';
+  d.onclick=()=>{
+    reset(g);
+    document.getElementById('pick').classList.add('hide');
+    document.getElementById('room').classList.remove('hide');
+    document.getElementById('log').innerHTML='';
+    say('SALA','hello, peace','She looked up when you walked in. Day one.');
+    render();
+    window.scrollTo(0,0);
+  };
+  grid.appendChild(d);
+});
+document.querySelectorAll('.act').forEach(b=>b.onclick=()=>act(b.dataset.a));
+</script>
+</body>
+</html>
